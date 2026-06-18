@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header">
+      <h3>Ajouter une offre d'emploi</h3>
+    </div>
+    <div class="card-body">
+      
+      <div *ngIf="submitError" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>Erreur !</strong> {{ submitError }}
+        <button type="button" class="btn-close" (click)="submitError = ''" aria-label="Close"></button>
+      </div>
+      
+      <form #offreForm="ngForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label">Titre *</label>
+          <input type="text" class="form-control" [(ngModel)]="offre.titre" name="titre" required>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">Compétences requises *</label>
+          <input type="text" class="form-control" [(ngModel)]="offre.competences" name="competences" required>
+        </div>
+        
+        <button type="submit" class="btn btn-success" [disabled]="offreForm.invalid || isSubmitting">
+          <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          {{ isSubmitting ? 'Enregistrement...' : 'Enregistrer' }}
+        </button>
+        <a routerLink="/offres" class="btn btn-secondary ms-2">Annuler</a>
+      </form>
+    </div>
+  </div>
+</div>

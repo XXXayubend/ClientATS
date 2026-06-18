@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <div class="d-flex gap-2 mb-3">
+    <button class="btn btn-primary" (click)="chargerOffres()" [disabled]="isLoading">
+      {{ isLoading ? 'Chargement...' : 'Lister les offres' }}
+    </button>
+    <a routerLink="/offres/ajouter" class="btn btn-success">Ajouter une offre</a>
+  </div>
+
+  <div *ngIf="showList">
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Titre</th>
+            <th>Compétences requises</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let offre of offres">
+            <td>{{ offre.id }}</td>
+            <td>{{ offre.titre }}</td>
+            <td>{{ offre.competences }}</td>
+          </tr>
+          <tr *ngIf="offres.length === 0">
+            <td colspan="3" class="text-center">Aucune offre trouvée</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

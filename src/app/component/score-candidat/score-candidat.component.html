@@ -1,0 +1,71 @@
+<div class="container mt-4">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <button class="btn btn-secondary" (click)="goBack()">
+      ← Retour
+    </button>
+    <h1 class="mb-0">Évaluation IA</h1>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+    <strong>Erreur :</strong> {{ errorMessage }}
+    <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+  </div>
+
+  <div *ngIf="candidat" class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">{{ candidat.nom }}</h5>
+      <p class="card-text">
+        <strong>Email :</strong> {{ candidat.email }}<br>
+        <strong>Compétences :</strong> {{ candidat.competences }}<br>
+        <strong>Expérience :</strong> {{ candidat.experience }} an(s)
+      </p>
+    </div>
+  </div>
+
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">Sélectionnez une offre</h5>
+      <div class="row g-3">
+        <div class="col-md-8">
+          <select class="form-select" [(ngModel)]="selectedOffreId">
+            <option [value]="null" disabled>-- Choisissez une offre --</option>
+            <option *ngFor="let offre of offres" [value]="offre.id">
+              {{ offre.titre }} - {{ offre.competences }}
+            </option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <button class="btn btn-primary w-100" 
+                  (click)="evaluateMatch()" 
+                  [disabled]="!selectedOffreId || isLoading">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ isLoading ? 'Évaluation...' : 'Évaluer' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="scoreResult" class="card shadow-sm result-card">
+    <div class="card-body text-center">
+      <h4 class="card-title">Résultat de l'analyse IA</h4>
+
+      <div class="score-circle mb-3" [ngClass]="getScoreClass(scoreResult.score)">
+        <span class="score-number">{{ scoreResult.score | number:'1.0-0' }}%</span>
+      </div>
+
+      <p class="card-text text-start mt-3">
+        <strong>Analyse :</strong> {{ scoreResult.justification }}
+      </p>
+
+      <div class="text-muted small">
+        <span *ngIf="scoreResult.candidatNom">Candidat : {{ scoreResult.candidatNom }}</span>
+        <span *ngIf="scoreResult.offreTitre"> | Offre : {{ scoreResult.offreTitre }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="offres.length === 0 && !errorMessage" class="alert alert-info">
+    Aucune offre disponible. Veuillez créer une offre avant d'évaluer un candidat.
+  </div>
+</div>

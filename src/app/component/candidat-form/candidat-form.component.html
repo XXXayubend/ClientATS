@@ -1,0 +1,87 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header">
+      <h3>Ajouter un candidat</h3>
+    </div>
+    <div class="card-body">
+      
+      <div *ngIf="submitError" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>Erreur !</strong> {{ submitError }}
+        <button type="button" class="btn-close" (click)="submitError = ''" aria-label="Close"></button>
+      </div>
+      
+      <form #candidatForm="ngForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label">Nom complet *</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            [(ngModel)]="candidat.nom" 
+            name="nom" 
+            required>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">Email *</label>
+          <input 
+            type="email" 
+            class="form-control" 
+            [(ngModel)]="candidat.email" 
+            name="email" 
+            required 
+            email>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">Compétences *</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            [(ngModel)]="candidat.competences" 
+            name="competences" 
+            required>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">Années d'expérience *</label>
+          <input 
+            type="number" 
+            class="form-control" 
+            [(ngModel)]="candidat.experience" 
+            name="experience" 
+            required 
+            min="0">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">CV *</label>
+          <input 
+            type="file" 
+            class="form-control" 
+            [class.is-invalid]="fileError"
+            (change)="onFileSelected($event)" 
+            accept=".pdf,.doc,.docx"
+            required>
+          <div *ngIf="fileError" class="text-danger mt-1">
+            <small>{{ fileError }}</small>
+          </div>
+          <div *ngIf="selectedFileName && !fileError" class="text-success mt-1">
+          </div>
+        </div>
+        
+        <div class="d-flex gap-2">
+          <button 
+            type="submit" 
+            class="btn btn-success" 
+            [disabled]="candidatForm.invalid || isSubmitting">
+            <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            {{ isSubmitting ? 'Enregistrement...' : 'Enregistrer' }}
+          </button>
+          <a routerLink="/candidats" class="btn btn-secondary">
+            Annuler
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

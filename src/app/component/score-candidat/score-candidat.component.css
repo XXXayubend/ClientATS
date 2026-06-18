@@ -1,0 +1,100 @@
+.card {
+  border-radius: 12px;
+  border: none;
+}
+
+.shadow-sm {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.result-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.score-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  font-weight: bold;
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.score-circle:hover {
+  transform: scale(1.05);
+}
+
+.score-circle.excellent {
+  background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.score-circle.good {
+  background: linear-gradient(135deg, #17a2b8, #0dcaf0);
+}
+
+.score-circle.average {
+  background: linear-gradient(135deg, #ffc107, #ffda6a);
+  color: #212529;
+}
+
+.score-circle.low {
+  background: linear-gradient(135deg, #dc3545, #f86c6b);
+}
+
+.score-number {
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+/* Amélioration du bouton */
+.btn-primary {
+  background: linear-gradient(135deg, #007bff, #0d6efd);
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Sélecteur */
+.form-select {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 0.6rem 1rem;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .score-circle {
+    width: 100px;
+    height: 100px;
+  }
+  .score-number {
+    font-size: 1.8rem;
+  }
+}

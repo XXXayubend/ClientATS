@@ -1,0 +1,55 @@
+<div class="container mt-4">
+  <div class="d-flex gap-2 mb-3">
+    <button class="btn btn-primary" (click)="loadCandidats()" [disabled]="isLoading">
+      {{ isLoading ? 'Chargement...' : 'Lister les candidats' }}
+    </button>
+    <a routerLink="/candidats/ajouter" class="btn btn-success">Ajouter un candidat</a>
+  </div>
+  <div *ngIf="showList">
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>CV</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let candidat of candidats">
+            <td>{{ candidat.nom }}</td>
+            <td>{{ candidat.email }}</td>
+            <td>
+              <div *ngIf="candidat.cvFileName; else noCv" class="cv-buttons">
+                <button class="btn btn-sm btn-outline-primary me-1" 
+                        (click)="visualiserCV(candidat.id!)" 
+                        title="Visualiser le CV">
+                  <i class="bi bi-eye"></i> Voir
+                </button>
+                <button class="btn btn-sm btn-outline-success" 
+                        (click)="telechargerCV(candidat.id!)" 
+                        title="Télécharger le CV">
+                  <i class="bi bi-download"></i> Télécharger
+                </button>
+              </div>
+              <ng-template #noCv>
+                <span class="text-muted">Aucun CV</span>
+              </ng-template>  
+            </td>
+            <td>
+              <button class="btn btn-sm btn-warning" 
+                      (click)="evaluateWithAI(candidat.id!)" 
+                      title="Évaluation IA">
+                Score
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="candidats.length === 0">
+            <td colspan="4" class="text-center">Aucun candidat trouvé</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
