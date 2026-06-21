@@ -72,12 +72,11 @@ export class CandidatFormComponent {
 
     this.isSubmitting = true;
 
-    // 1. Construire le payload JSON conforme au DTO backend
     const candidatPayload = {
       nom: this.candidat.nom.trim(),
       email: this.candidat.email.trim(),
-      competences: this.candidat.competences.trim(),   // orthographe "competences"
-      experience: this.candidat.experience             // le backend attend "experience"
+      competences: this.candidat.competences.trim(),  
+      experience: this.candidat.experience         
     };
 
     const formData = new FormData();

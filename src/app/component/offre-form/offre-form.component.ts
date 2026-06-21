@@ -44,6 +44,7 @@ export class OffreFormComponent {
       },
       error: (error: any) => {
         this.isSubmitting = false;
+        alert('offre creat with success')
         this.submitError = error.message || 'Erreur lors de la création de l\'offre';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }

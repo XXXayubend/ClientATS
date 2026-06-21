@@ -11,17 +11,6 @@
     <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
   </div>
 
-  <div *ngIf="candidat" class="card mb-4 shadow-sm">
-    <div class="card-body">
-      <h5 class="card-title">{{ candidat.nom }}</h5>
-      <p class="card-text">
-        <strong>Email :</strong> {{ candidat.email }}<br>
-        <strong>Compétences :</strong> {{ candidat.competences }}<br>
-        <strong>Expérience :</strong> {{ candidat.experience }} an(s)
-      </p>
-    </div>
-  </div>
-
   <div class="card mb-4 shadow-sm">
     <div class="card-body">
       <h5 class="card-title">Sélectionnez une offre</h5>
@@ -48,7 +37,7 @@
 
   <div *ngIf="scoreResult" class="card shadow-sm result-card">
     <div class="card-body text-center">
-      <h4 class="card-title">Résultat de l'analyse IA</h4>
+      <h4 class="card-title">Score du candidat par à port au offre</h4>
 
       <div class="score-circle mb-3" [ngClass]="getScoreClass(scoreResult.score)">
         <span class="score-number">{{ scoreResult.score | number:'1.0-0' }}%</span>
@@ -57,11 +46,6 @@
       <p class="card-text text-start mt-3">
         <strong>Analyse :</strong> {{ scoreResult.justification }}
       </p>
-
-      <div class="text-muted small">
-        <span *ngIf="scoreResult.candidatNom">Candidat : {{ scoreResult.candidatNom }}</span>
-        <span *ngIf="scoreResult.offreTitre"> | Offre : {{ scoreResult.offreTitre }}</span>
-      </div>
     </div>
   </div>
 

@@ -11,14 +11,12 @@
       <table class="table table-striped">
         <thead>
           <tr>
-            <th>ID</th>
             <th>Titre</th>
             <th>Compétences requises</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let offre of offres">
-            <td>{{ offre.id }}</td>
             <td>{{ offre.titre }}</td>
             <td>{{ offre.competences }}</td>
           </tr>
